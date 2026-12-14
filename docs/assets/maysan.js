@@ -10,9 +10,10 @@ var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'
 
 /* images: hide broken photos so the drawing behind shows */
 function watchImg(img){
-  if(img.complete){if(!img.naturalWidth)img.closest('.ph')&&img.closest('.ph').classList.add('ph--fallback');return}
+  var ph=img.closest('.ph');
+  if(img.complete){if(!img.naturalWidth)ph&&ph.classList.add('ph--fallback');else ph&&ph.classList.add('is-loaded');return}
   img.classList.add('is-loading');
-  img.addEventListener('load',function(){img.classList.remove('is-loading')});
+  img.addEventListener('load',function(){img.classList.remove('is-loading');setTimeout(function(){ph&&ph.classList.add('is-loaded')},550)});
   img.addEventListener('error',function(){var ph=img.closest('.ph');if(ph)ph.classList.add('ph--fallback')});
 }
 $$('.ph>img').forEach(watchImg);
@@ -123,7 +124,7 @@ if(shop){var grid=$('.grid',shop),cards=$$('.card',grid),sort=$('#sort'),range=$
   function apply(){var cats=$$('input[name="cat"]:checked',shop).map(function(c){return c.value});var max=+range.value;var sale=$('#onsale').checked;out.textContent=money(max);
     var vis=cards.filter(function(c){var p=P[c.dataset.id];var ok=(!cats.length||cats.indexOf(p.cat)>=0)&&p.price<=max&&(!sale||p.old);c.hidden=!ok;return ok});
     var by=sort.value;vis.sort(function(a,b){var x=P[a.dataset.id],y=P[b.dataset.id];return by==='low'?x.price-y.price:by==='high'?y.price-x.price:by==='rate'?y.rating-x.rating:x.order-y.order});vis.forEach(function(c){grid.appendChild(c)});
-    cnt.textContent=vis.length+' منتج';$('.no-res',shop).hidden=vis.length>0;
+    cnt.textContent=vis.length===1?'منتج واحد':vis.length===2?'منتجين':vis.length+(vis.length>2&&vis.length<11?' منتجات':' منتج');$('.no-res',shop).hidden=vis.length>0;
     $$('.cats-row a').forEach(function(a){a.toggleAttribute('aria-current',cats.length===1?a.dataset.c===cats[0]:a.dataset.c==='')})}
   $$('input',shop).forEach(function(i){i.addEventListener('input',apply)});sort.addEventListener('change',apply);
   $$('.cats-row a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();$$('input[name="cat"]',shop).forEach(function(c){c.checked=c.value===a.dataset.c});apply()})});
