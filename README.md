@@ -1,98 +1,81 @@
-# @salla.sa/theme-raed
+<div dir="rtl">
 
-React storefront theme starter kit for [Salla](https://salla.sa) stores —
-built with TanStack Start and Vite, rendered server-side in workerd via
-`@salla.sa/twilight-theme-engine`.
+# ميسان | Maysan
 
-## Quick start
+ثيم فاخر لمتاجر العناية بالبشرة والمكياج والعطور على منصة سلة.
 
-You need pnpm 10 and Node.js 22 (22.22.2 or later), 24 (24.15.0 or later) or 26+.
+[![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Salla](https://img.shields.io/badge/Salla-Twilight%20React-8c3b54)
+![RTL](https://img.shields.io/badge/RTL-Arabic%20first-b8925a)
 
-Scaffold a new theme with the Salla CLI:
+**[شاهد العرض الحي](https://amenalseady11.github.io/salla-theme-maysan/docs/)**
+
+> العرض الحي صفحات ثابتة على GitHub Pages بمنتجات وأسعار وهمية، تعرض شكل الثيم وتجربة التسوق كاملة. الثيم الحقيقي يعمل داخل سلة ببيانات متجرك.
+
+### صفحات المعاينة
+
+| الصفحة | الرابط |
+|---|---|
+| الرئيسية | [index.html](https://amenalseady11.github.io/salla-theme-maysan/docs/) |
+| القسم مع التصفية والترتيب | [category.html](https://amenalseady11.github.io/salla-theme-maysan/docs/category.html) |
+| صفحة المنتج | [product-p1.html](https://amenalseady11.github.io/salla-theme-maysan/docs/product-p1.html) |
+| السلة وملخص الطلب | [cart.html](https://amenalseady11.github.io/salla-theme-maysan/docs/cart.html) |
+| صفحة 404 | [404.html](https://amenalseady11.github.io/salla-theme-maysan/docs/404.html) |
+
+## ليش ميسان؟
+
+- **مصمم لمتاجر الجمال**: ألوان توت وذهبي هادئة، خط El Messiri للعناوين، صور مقوسة، وحركة ناعمة عند التمرير.
+- **12 عنصر للصفحة الرئيسية خاصة بالثيم**، يضيفها التاجر ويعدلها من محرر الثيمات بدون كود:
+  شريط كوبون الخصم، الواجهة الرئيسية، أقسام بالصور، بنرات عروض، تسوّق الإطلالة، قبل وبعد، روتين بخطوات مع زر «أضيفي الروتين كامل»، اختبار «اعرفي نوع بشرتك»، عرض بعدّاد تنازلي، الأسئلة الشائعة، فروعنا، ومزايا المتجر.
+- **سلة جانبية** مع شريط الشحن المجاني ومنتج مقترح، و**تبويبات وصف المنتج** (الوصف، طريقة الاستخدام، المكونات، الشحن). كل وحدة منها تنطفي وتشتغل من الإعدادات.
+- **خمس مجموعات ألوان جاهزة**: توت، شامبانيا، مريمية، وردي، ليلي.
+- **مبني على قالب رائد الرسمي من سلة (نسخة React)**، فيحصل على كل مزاياه: القائمة، الفلاتر، خيارات المنتج، السلة، حساب العميل، المدونة والوضع الداكن.
+- **عربي أولًا ومن اليمين لليسار**، ويدعم الإنجليزية من نفس الكود.
+
+## الملفات اللي يضيفها الثيم فوق رائد
+
+| الملف | وش فيه |
+| --- | --- |
+| `twilight.json` | اسم الثيم، مجموعات الألوان، الإعدادات، وتعريف العناصر الـ 12 |
+| `app/components/maysan/` | مكونات React للعناصر والسلة الجانبية وتبويبات الوصف |
+| `app/router.tsx` | تسجيل العناصر في الصفحة الرئيسية |
+| `app/styles/06-theme/_maysan.scss` | شكل الثيم كامل |
+| `app/lib/maysan.ts` و `app/hooks/useSelectedProducts.ts` | دوال مساعدة وجلب المنتجات المختارة |
+| `locales/` | النصوص بالعربي والإنجليزي |
+| `tests/` | اختبارات العناصر الجديدة |
+| `docs/` | العرض الحي على GitHub Pages |
+
+## التشغيل محليًا
+
+تحتاج Node.js ‏22.22.2 أو أحدث (أو 24.15.0+) و pnpm 10، و [Salla CLI](https://docs.salla.dev/twilight/react/local-development/cli-commands).
 
 ```bash
-npx @salla.sa/cli@beta theme create
-```
-
-Or work directly inside a copy of this package:
-
-```bash
+git clone https://github.com/amenalseady11/salla-theme-maysan.git
+cd salla-theme-maysan
 pnpm install
-pnpm dev
+salla theme dev
 ```
 
-Running `salla theme dev` writes a `.env` with `VITE_STORE_DOMAIN`
-(defaults to the demo store), which points the dev server at your store's data,
-and `VITE_TWILIGHT_URL`, the fallback twilight SDK build used only when the
-store's settings don't pin a release (`theme.twilight.version`).
+## الرفع على سلة
 
-## Scripts
+1. سجّل في [بوابة شركاء سلة](https://salla.partners) واربط حسابك بـ GitHub.
+2. خلّ مستودع الثيم هو الـ remote للمجلد، وسجّل الدخول: `salla login`.
+3. من مجلد الثيم: `salla theme publish`. سلة تبني الثيم من آخر commit مرفوع وتراجعه قبل النشر.
 
-| Script                | Description                         |
-| --------------------- | ----------------------------------- |
-| `pnpm dev`            | Start the Vite dev server (workerd) |
-| `pnpm build`          | Production build                    |
-| `pnpm preview`        | Preview the production build        |
-| `pnpm typecheck`      | TypeScript type checking            |
-| `pnpm test`           | Run the test suite (Vitest)         |
-| `pnpm check:manifest` | Validate `twilight.json`            |
+يحتاج النشر أربع صور للثيم على الأقل وتصنيفًا وسعرًا، حسب [شروط سلة](https://docs.salla.dev/twilight/react/local-development/publish).
 
-## Color schemes
+## التحقق بعد أي تعديل
 
-Merchants pick a color scheme in the store design studio. The store color comes first and is the
-merchant's own; the theme declares the rest in `twilight.json` under `identity.colors`
-(up to 15 colors and 5 schemes). Raed declares three:
+`pnpm build` ثم `pnpm typecheck` ثم `pnpm test` ثم `pnpm check:manifest`.
 
-| Color id     | Merchant sees              | What it paints in Raed                                        |
-| ------------ | -------------------------- | ------------------------------------------------------------- |
-| `background` | لون خلفية المتجر (أساسي)   | The page background                                           |
-| `surface`    | لون خلفية المتجر (ثانوي)   | The header, product cards, menus and popups (`bg-white`, `bg-surface`) |
-| `text`       | لون النصوص                 | Headings and text                                             |
+## الصور والترخيص
 
-Lines, muted text, the gray scale and the footer are mixed from `background` and `text`, so they
-follow the scheme. Dark mode (the `dark_mode` setting, `app/lib/colorScheme.ts` and
-`data-color-scheme` on `<html>`, not to be confused with color schemes) keeps the theme's own dark
-colors.
+صور العرض الحي من Pexels برخصة Pexels (مجانية للاستخدام التجاري)، وتظهر في مجلد `docs` فقط، ومصادرها في [docs/CREDITS.md](docs/CREDITS.md). الثيم نفسه لا يحتوي صورًا، وعلى التاجر استخدام صور منتجاته.
 
-How a scheme reaches the page: the store sends the active one as the `color_scheme` setting
-(`{ id: hex }`), `app/lib/storePalette.ts` turns it into `--palette-*` CSS variables,
-`StorePalette` writes them before the header, and `app/styles/01-settings/global.scss` reads them
-with the theme's own color as the fallback. Salla web components and form fields paint their own
-colors: `app/styles/05-utilities/store-palette.scss` maps the ones found onto the scheme, so add a
-rule there when another one shows its own color.
+الكود MIT. الثيم مبني على [Raed React](https://github.com/SallaApp/theme-raed-react) من سلة (رخصة MIT، وحقوقه محفوظة في ملف `LICENSE`). هذا مشروع مستقل وليس ثيمًا رسميًا من سلة.
 
-**Add a color** (example: the sale price color, which `text-red-800` already draws with):
+</div>
 
-1. Declare it in `twilight.json`:
-   ```json
-   { "id": "sale", "type": "string", "format": "color", "label": "لون أسعار التخفيض", "value": "#991b1b" }
-   ```
-2. Add `sale: '#991b1b'` to `PALETTE_DEFAULTS` and give it a block in `paletteVars`
-   (`app/lib/storePalette.ts`):
-   ```ts
-   const sale = colorOf(colors, 'sale');
-   if (!isDefault(sale, 'sale')) vars['--palette-sale'] = channels(sale);
-   ```
-3. Read it in `light-color-tokens` (`global.scss`), with today's value as the fallback:
-   ```scss
-   --theme-sale: var(--palette-sale, 153 27 27);
-   ```
+---
 
-**Don'ts**
-
-- Don't rename or remove a color id once the theme is published: merchants' saved schemes use it.
-- Don't let the first scheme in `values` differ from the field defaults. A store that never picked
-  a scheme gets the first one, so it must look like the theme does today.
-- Don't put a dark `background` with a light `surface` (or the other way round) in a scheme. One
-  `text` color sits on both, so keep the two both light or both dark.
-- Don't hard-code light colors (`bg-[#f4f7f2]`, `#fff`) in styles a scheme should reach. Use
-  `bg-page`, `bg-surface`, `text-main`, `text-muted`, `border-line` or a token.
-- Don't declare a color with the id `primary` unless the scheme should replace the store color.
-- Order matters: each scheme's swatch in the store design studio shows the store color and your
-  first 3 colors.
-
-## Deployment
-
-Salla builds and publishes your theme on its own infrastructure — push to your
-theme repository and the platform takes it from there. No deploy configuration,
-credentials, or server runtime settings ship with this starter kit.
+**Maysan** is a premium beauty, skincare and fragrance theme for Salla, built on Salla's Raed React starter. It adds 12 home blocks, a side cart, product description tabs and five colour schemes. [Live demo](https://amenalseady11.github.io/salla-theme-maysan/docs/) (static preview with placeholder products). Demo photos are from Pexels, see [docs/CREDITS.md](docs/CREDITS.md). MIT licensed.
