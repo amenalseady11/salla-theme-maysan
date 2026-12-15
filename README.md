@@ -1,8 +1,8 @@
 <div dir="rtl">
 
-# ميسان | Maysan
+# ميسانورا | Maysanora
 
-ثيم فاخر لمتاجر العناية بالبشرة والمكياج والعطور على منصة سلة.
+ثيم فاخر لمتاجر العناية بالبشرة والمكياج والعطور على منصة سلة. اسمه في سلة "ميسانورا"، والمتجر التجريبي في المعاينة اسمه "ميسان".
 
 [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Salla](https://img.shields.io/badge/Salla-Twilight%20React-8c3b54)
